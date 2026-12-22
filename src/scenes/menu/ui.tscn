@@ -124,4 +124,8 @@ mouse_filter = 2
 process_mode = 2
 visible = false
 
+[node name="fps" type="Label" parent="." unique_id=138740976]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [connection signal="gui_input" from="dialogue_container/dialogue_panel" to="." method="dialogue_panel_clicked"]

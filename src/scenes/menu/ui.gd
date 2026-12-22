@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var dialogue: Label = $dialogue_container/dialogue_panel/dialogue
 
 @onready var crosshair: ColorRect = $crosshair
+@onready var fps_label: Label = $fps
 
 var is_typing: bool = false
 var skip_typing: bool = false
@@ -18,10 +19,8 @@ var type_speed: float = 0.02
 
 var tooltip_hidden: bool = false
 
-
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	
 	clear_dialogue()
 
 func _process(_delta: float) -> void:
@@ -36,6 +35,8 @@ func _process(_delta: float) -> void:
 			get_tree().paused = true
 			pause_screen.open()
 			Util.mouse_visible()
+	
+	fps_label.text = str(Engine.get_frames_per_second())
 	
 func show_tooltip(interactable: InteractableComponent) -> void:
 	if tooltip_hidden: return
