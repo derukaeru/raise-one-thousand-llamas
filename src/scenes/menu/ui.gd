@@ -7,9 +7,6 @@ extends CanvasLayer
 @onready var dialogue_container: Control = $dialogue_container
 @onready var dialogue: Label = $dialogue_container/dialogue_panel/dialogue
 
-@onready var inspection_ui: Control = $inspection
-@onready var object_pivot: Node3D = $inspection/SubViewportContainer/SubViewport/Node3D/ObjectPivot
-
 @onready var crosshair: ColorRect = $crosshair
 
 var is_typing: bool = false
