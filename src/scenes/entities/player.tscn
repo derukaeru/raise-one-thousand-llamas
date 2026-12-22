@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cykaq1e6xw2f"]
+
+[ext_resource type="Script" uid="uid://bpka366sbjq3v" path="res://src/scenes/entities/player.gd" id="1_oidqf"]
+[ext_resource type="PackedScene" uid="uid://bbqyp71opgnoi" path="res://src/scenes/menu/ui.tscn" id="2_rds41"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2yfux"]
+radius = 0.3544922
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2yfux"]
+radius = 0.36
+
+[node name="player" type="CharacterBody3D" unique_id=1198361223]
+script = ExtResource("1_oidqf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=832419454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_2yfux")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1940542059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_2yfux")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2008651650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9083652, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1576354839]
+collide_with_areas = true
+
+[node name="ui" parent="." unique_id=968265862 instance=ExtResource("2_rds41")]
