@@ -405,7 +405,6 @@ tracks/34/keys = PackedFloat32Array(0, 1, -0.7651087, -0.15866654, 0.20435932, 0
 [sub_resource type="Animation" id="Animation_lbtxn"]
 resource_name = "Armature|Jump"
 length = 1.125
-loop_mode = 1
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -654,15 +653,18 @@ tracks/34/keys = PackedFloat32Array(0, 1, -0.7716252, -0.16912985, 0.17877011, 0
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f6yt0"]
 _data = {
-&"Armature|Idle": SubResource("Animation_fbatx"),
-&"Armature|Jump": SubResource("Animation_lbtxn")
+&"idle": SubResource("Animation_fbatx"),
+&"jump": SubResource("Animation_lbtxn")
 }
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2yfux"]
+height = 1.8024902
 
 [node name="llama" type="Node3D" unique_id=1264934882]
 script = ExtResource("1_qa2aw")
 
 [node name="Armature" type="Node3D" parent="." unique_id=1648623941]
-transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
+transform = Transform3D(38, 1.1368684e-13, 0, 5.9011735e-21, -1.6610326e-06, 38, 1.1368684e-13, -38, -1.6610326e-06, 0, 0, 0)
 
 [node name="Skeleton3D" type="Skeleton3D" parent="Armature" unique_id=73691480]
 bones/0/name = "root"
@@ -918,4 +920,12 @@ skeleton = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=384193639]
 libraries/ = SubResource("AnimationLibrary_f6yt0")
-autoplay = &"Armature|Idle"
+autoplay = &"idle"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2098967778]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1576254128]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.97926533, 0.0892334)
+shape = SubResource("CapsuleShape3D_2yfux")
