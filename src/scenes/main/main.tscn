@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dw5eq88v3twj7"]
 
 [ext_resource type="ArrayMesh" uid="uid://cwlfhob6kud4o" path="res://src/assets/models/exported_models/ground_grass.tres" id="1_45uaa"]
+[ext_resource type="Script" uid="uid://d31vnhkdxla1t" path="res://src/scenes/main/main.gd" id="1_cic45"]
 [ext_resource type="ArrayMesh" uid="uid://chj6c2ohpbye0" path="res://src/assets/models/exported_models/ground_lane.tres" id="2_vw57g"]
 [ext_resource type="ArrayMesh" uid="uid://bphlt8oypwehh" path="res://src/assets/models/exported_models/ground_pasture.tres" id="3_fub2y"]
 [ext_resource type="PackedScene" uid="uid://cykaq1e6xw2f" path="res://src/scenes/entities/player.tscn" id="4_vw57g"]
@@ -11,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://gl00312t21i" path="res://src/assets/models/world/Barn_Red.fbx" id="9_4harg"]
 [ext_resource type="PackedScene" uid="uid://ck4fm22lvb2rc" path="res://src/assets/models/world/Feed_Trough.fbx" id="10_45wc1"]
 [ext_resource type="PackedScene" uid="uid://du4wlbblnwxcv" path="res://src/scenes/entities/llama.tscn" id="11_f4xxn"]
+[ext_resource type="Script" uid="uid://b4qddq7hb5bly" path="res://src/scenes/main/llama_manager.gd" id="12_ek26i"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vw57g"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -22,7 +24,7 @@ sky_material = SubResource("ProceduralSkyMaterial_vw57g")
 
 [sub_resource type="Environment" id="Environment_3q0a4"]
 background_mode = 1
-background_color = Color(0.41119814, 0.71992165, 0.8305839, 1)
+background_color = Color(0.4697, 0.68992, 0.77, 1)
 sky = SubResource("Sky_fub2y")
 glow_enabled = true
 
@@ -30,21 +32,21 @@ glow_enabled = true
 item/0/name = "grass"
 item/0/mesh = ExtResource("1_45uaa")
 item/0/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/0/mesh_cast_shadow = 1
+item/0/mesh_cast_shadow = 2
 item/0/shapes = []
 item/0/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/0/navigation_layers = 1
 item/1/name = "lane"
 item/1/mesh = ExtResource("2_vw57g")
 item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/1/mesh_cast_shadow = 1
+item/1/mesh_cast_shadow = 2
 item/1/shapes = []
 item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/1/navigation_layers = 1
 item/2/name = "pasture"
 item/2/mesh = ExtResource("3_fub2y")
 item/2/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-item/2/mesh_cast_shadow = 1
+item/2/mesh_cast_shadow = 2
 item/2/shapes = []
 item/2/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/2/navigation_layers = 1
@@ -92,7 +94,7 @@ item/0/navigation_layers = 1
 size = Vector3(12.025757, 9.908203, 16.099426)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t4a08"]
-size = Vector3(1, 2.006836, 38.540718)
+size = Vector3(1, 2.5950928, 38.540718)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4harg"]
 size = Vector3(1, 2.006836, 38.540718)
@@ -101,12 +103,13 @@ size = Vector3(1, 2.006836, 38.540718)
 size = Vector3(35.30316, 3.4656372, 0.8086481)
 
 [node name="main" type="Node3D" unique_id=1768084198]
+script = ExtResource("1_cic45")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=96552036]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=96552036]
+transform = Transform3D(-0.8660253, -0.43301278, 0.25000012, -0.08507696, 0.6203243, 0.77971756, -0.4927089, 0.65398604, -0.5740561, 0, 35.3841, 0)
 shadow_enabled = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=742252472]
+[node name="env" type="WorldEnvironment" parent="." unique_id=742252472]
 environment = SubResource("Environment_3q0a4")
 
 [node name="player" parent="." unique_id=1198361223 instance=ExtResource("4_vw57g")]
@@ -149,12 +152,14 @@ data = {
 }
 
 [node name="Barn_Red" parent="map" unique_id=511135534 instance=ExtResource("9_4harg")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 12.174039, 0, -36.708218)
+transform = Transform3D(1.85, 0, 0, 0, 1.85, 0, 0, 0, 1.85, 12.174039, 0, -38.767517)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="map/Barn_Red" unique_id=883023096]
+collision_layer = 129
+collision_mask = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="map/Barn_Red/StaticBody3D" unique_id=521526128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030578613, 4.4541016, 0.086639404)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030578136, 4.4541016, 0.086639404)
 shape = SubResource("BoxShape3D_2yfux")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="map" unique_id=704753784]
@@ -162,7 +167,7 @@ collision_layer = 129
 collision_mask = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="map/StaticBody3D" unique_id=614545236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.227849, 0.4982853, -6.059492)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.227849, 0.7924137, -6.059492)
 shape = SubResource("BoxShape3D_t4a08")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="map/StaticBody3D" unique_id=1218437603]
@@ -177,4 +182,35 @@ shape = SubResource("BoxShape3D_45wc1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.910755, 0.8783512, -25.149998)
 shape = SubResource("BoxShape3D_45wc1")
 
-[node name="llama" parent="." unique_id=1264934882 instance=ExtResource("11_f4xxn")]
+[node name="llama_manager" type="Node3D" parent="." unique_id=941501644]
+script = ExtResource("12_ek26i")
+
+[node name="llama" parent="llama_manager" unique_id=1264934882 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama2" parent="llama_manager" unique_id=347264946 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama3" parent="llama_manager" unique_id=1962527007 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama4" parent="llama_manager" unique_id=1122155122 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama5" parent="llama_manager" unique_id=1077263026 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama6" parent="llama_manager" unique_id=1400209652 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama7" parent="llama_manager" unique_id=2037200617 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama8" parent="llama_manager" unique_id=885268131 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama9" parent="llama_manager" unique_id=2129894363 instance=ExtResource("11_f4xxn")]
+collision_layer = 0
+
+[node name="llama10" parent="llama_manager" unique_id=1125750950 instance=ExtResource("11_f4xxn")]
+collision_layer = 0

@@ -1,17 +1,18 @@
-class_name Llama extends Node3D
+class_name Llama extends CharacterBody3D
 
 @onready var armature: Node3D = $Armature
 @onready var animation: AnimationPlayer = $AnimationPlayer
+@onready var poop_spawn: Marker3D = $poop_spawn
 
-var move_speed: float = 1.5
+var move_speed: float = randf_range(1.5, 2.5)
 var rotation_speed: float = 5.0
 var wander_radius: float = 5.0
 var idle_time: float = 3.4
 
 var default_scale: float = 38.0
-var baby_scale: float = 0.6
 
-var age: int = 0
+var age: float = 0
+var growth_duration: float = 120.0
 var hunger: int = 10
 
 var target_position: Vector3
@@ -19,11 +20,13 @@ var is_moving: bool = false
 var idle_timer: float = 0.0
 
 func _ready() -> void:
-	armature.scale = Vector3(default_scale * baby_scale, default_scale * baby_scale, default_scale * baby_scale)
+	armature.scale = Vector3(default_scale * 0.6, default_scale * 0.6, default_scale * 0.6)
 	pick_random_position()
+	
 	animation.play("idle")
+	animation.speed_scale = move_speed / 1.5
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if is_moving:
 		move_towards(delta)
 	else:
@@ -31,6 +34,14 @@ func _process(delta: float) -> void:
 		
 		if idle_timer <= 0.0:
 			pick_random_position()
+	
+	if age < growth_duration:
+		age = minf(age + delta, growth_duration)
+
+		var growth := age / growth_duration
+		var body_scale := default_scale * lerpf(0.6, 1.0, growth)
+
+		armature.scale = Vector3.ONE * body_scale
 
 func pick_random_position() -> void:
 	var random_angle: float = randf_range(0, TAU)
@@ -54,8 +65,16 @@ func move_towards(delta: float) -> void:
 		return
 	
 	direction = direction.normalized()
-	global_position += direction * move_speed * delta
 	var target_rotation: float = atan2(direction.x, direction.z)
 	
 	rotation.y = lerp_angle(rotation.y, target_rotation, rotation_speed * delta)
 	animation.play("jump")
+	
+	if get_slide_collision_count() > 0:
+		pick_random_position()
+	
+	velocity = direction * move_speed
+	move_and_slide()
+
+func poop() -> void:
+	pass

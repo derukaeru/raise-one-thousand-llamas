@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://qkltvh0uaiws"]
+
+[ext_resource type="Script" uid="uid://b2wm7dyq8jit7" path="res://src/scenes/objects/poop.gd" id="1_2racr"]
+[ext_resource type="ArrayMesh" uid="uid://d003v8i8okg64" path="res://src/assets/models/objects/poop.obj" id="2_2racr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2yfux"]
+size = Vector3(0.3163452, 0.31677246, 0.30786133)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tton0"]
+shading_mode = 2
+albedo_color = Color(0.5099134, 0.302479, 0.10611134, 1)
+
+[node name="poop" type="Area3D" unique_id=1302548296]
+script = ExtResource("1_2racr")
+metadata/_custom_type_script = "uid://bftn14p7asmdj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1892547139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01083374, 0.059753418, -0.0040283203)
+shape = SubResource("BoxShape3D_2yfux")
+
+[node name="Poop" type="MeshInstance3D" parent="." unique_id=1435890491]
+mesh = ExtResource("2_2racr")
+surface_material_override/0 = SubResource("StandardMaterial3D_tton0")
+
+[connection signal="interacted" from="." to="." method="_on_interacted"]
