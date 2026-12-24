@@ -1,9 +1,11 @@
 [gd_scene format=4 uid="uid://du4wlbblnwxcv"]
 
 [ext_resource type="Script" uid="uid://crh0cxka2f8sk" path="res://src/scenes/entities/llama.gd" id="1_qa2aw"]
+[ext_resource type="Script" uid="uid://bftn14p7asmdj" path="res://src/scripts/components/interactable.gd" id="2_uifqo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2yfux"]
-height = 1.9535522
+radius = 0.51
+height = 1.9957123
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2kw0"]
 resource_name = "Brown"
@@ -930,3 +932,13 @@ autoplay = &"idle"
 
 [node name="poop_spawn" type="Marker3D" parent="." unique_id=1545377485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.78145766)
+
+[node name="InteractableComponent" type="Area3D" parent="." unique_id=1426561158]
+script = ExtResource("2_uifqo")
+metadata/_custom_type_script = "uid://bftn14p7asmdj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableComponent" unique_id=989839891]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.97926533, 0.106788635)
+shape = SubResource("CapsuleShape3D_2yfux")
+
+[connection signal="interacted" from="InteractableComponent" to="." method="_on_interactable_component_interacted"]

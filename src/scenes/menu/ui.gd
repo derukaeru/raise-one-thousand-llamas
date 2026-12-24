@@ -1,6 +1,5 @@
 extends CanvasLayer
 
-
 @onready var pause_screen: Control = $pause_screen
 @onready var tooltip: Label = $tooltip
 

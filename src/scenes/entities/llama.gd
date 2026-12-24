@@ -78,3 +78,6 @@ func move_towards(delta: float) -> void:
 
 func poop() -> void:
 	pass
+
+func _on_interactable_component_interacted() -> void:
+	pass # Replace with function body.

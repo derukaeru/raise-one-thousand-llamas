@@ -1,6 +1,8 @@
 class_name Player extends CharacterBody3D
 
+@onready var ui: CanvasLayer = $ui
 @onready var camera: Camera3D = $Camera3D
+@onready var raycast: RayCast3D = $Camera3D/RayCast3D
 @export var gravity: float = 9.8
 
 var mouse_sensitivity: float = 0.001
@@ -30,15 +32,27 @@ func _physics_process(delta: float) -> void:
 		if direction.length() > 0.1:
 			direction = direction.normalized()
 		
-		velocity = direction * speed * (1.5 if running else 1)
+		velocity = direction * speed * (1.5 if running else 1.0)
 	
 	move_and_slide()
+
+func _process(_delta: float) -> void:
+	var target := raycast.get_collider()
+	if target is InteractableComponent:
+		ui.show_tooltip(target)
+	else:
+		ui.hide_tooltip()
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
-			# _interact()
-			pass
+			_interact()
+
+func _interact() -> void:
+	var target := raycast.get_collider()
+	if target is InteractableComponent:
+		target.interact()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:

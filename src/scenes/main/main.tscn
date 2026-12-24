@@ -186,31 +186,9 @@ shape = SubResource("BoxShape3D_45wc1")
 script = ExtResource("12_ek26i")
 
 [node name="llama" parent="llama_manager" unique_id=1264934882 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9639273, 0, -7.1175747)
 collision_layer = 0
 
 [node name="llama2" parent="llama_manager" unique_id=347264946 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama3" parent="llama_manager" unique_id=1962527007 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama4" parent="llama_manager" unique_id=1122155122 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama5" parent="llama_manager" unique_id=1077263026 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama6" parent="llama_manager" unique_id=1400209652 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama7" parent="llama_manager" unique_id=2037200617 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama8" parent="llama_manager" unique_id=885268131 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama9" parent="llama_manager" unique_id=2129894363 instance=ExtResource("11_f4xxn")]
-collision_layer = 0
-
-[node name="llama10" parent="llama_manager" unique_id=1125750950 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
 collision_layer = 0

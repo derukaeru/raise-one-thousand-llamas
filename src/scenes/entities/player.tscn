@@ -24,6 +24,7 @@ mesh = SubResource("CapsuleMesh_2yfux")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9083652, 0)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1576354839]
+target_position = Vector3(0, 0, -2)
 collide_with_areas = true
 
 [node name="ui" parent="." unique_id=968265862 instance=ExtResource("2_rds41")]
