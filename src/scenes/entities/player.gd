@@ -5,6 +5,7 @@ class_name Player extends CharacterBody3D
 @onready var raycast: RayCast3D = $Camera3D/RayCast3D
 
 @export var gravity: float = 9.8
+var default_fov: float = 75.0
 
 var bob_time: float = 0.0
 var bob_frequency: float = 6.0
@@ -22,8 +23,6 @@ var speed: float = default_speed
 
 var can_move: bool = true
 var running: bool = false
-
-var poo_timer: float = 50.0
 
 func _ready() -> void:
 	Util.mouse_captured()
@@ -70,12 +69,19 @@ func camera_bob(delta: float) -> void:
 	
 	camera.h_offset = lerp(camera.h_offset, target_h, 5.0 * delta)
 	camera.v_offset = lerp(camera.v_offset, target_v, 5.0 * delta)
+	
+	if running:
+		camera.fov = lerp(camera.fov, default_fov + 5, 0.2)
+	else:
+		camera.fov = lerp(camera.fov, default_fov, 0.2)
 
 func camera_reset(delta: float) -> void:
 	camera.h_offset = lerp(camera.h_offset, 0.0, 8.0 * delta)
 	camera.v_offset = lerp(camera.v_offset, 0.0, 8.0 * delta)
+	
+	camera.fov = lerp(camera.fov, default_fov, 0.2)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var target := raycast.get_collider()
 	if target is InteractableComponent:
 		ui.show_tooltip(target)

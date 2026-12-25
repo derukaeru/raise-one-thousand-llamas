@@ -23,6 +23,10 @@ Registry="*uid://c5mfejgmf2tg6"
 SceneChanger="*uid://xvgoxb7o60wt"
 Util="*uid://gfmt2dync567"
 
+[debug]
+
+gdscript/warnings/unused_signal=0
+
 [display]
 
 window/size/viewport_height=712

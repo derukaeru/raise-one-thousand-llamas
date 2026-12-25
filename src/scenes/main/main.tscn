@@ -28,6 +28,9 @@ background_color = Color(0.4697, 0.68992, 0.77, 1)
 sky = SubResource("Sky_fub2y")
 glow_enabled = true
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_la05k"]
+size = Vector3(2.0025635, 0.32470703, 0.4017334)
+
 [sub_resource type="MeshLibrary" id="MeshLibrary_2yfux"]
 item/0/name = "grass"
 item/0/mesh = ExtResource("1_45uaa")
@@ -121,11 +124,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5004759, 0)
 [node name="Feed_Trough" parent="map" unique_id=755769478 instance=ExtResource("10_45wc1")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 21.316113, 0.052864075, 12.062712)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="map/Feed_Trough" unique_id=1581941132]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map/Feed_Trough/StaticBody3D" unique_id=1813697365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017700195, 0.33764648, -0.0012817383)
+shape = SubResource("BoxShape3D_la05k")
+
 [node name="Feed_Trough2" parent="map" unique_id=1399412203 instance=ExtResource("10_45wc1")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 11.109537, 0.052864075, 12.062712)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="map/Feed_Trough2" unique_id=973072985]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map/Feed_Trough2/StaticBody3D" unique_id=206805326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017700195, 0.33764648, -0.0012817383)
+shape = SubResource("BoxShape3D_la05k")
+
 [node name="Feed_Trough3" parent="map" unique_id=171137017 instance=ExtResource("10_45wc1")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.4996891, 0.052864075, 12.062712)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="map/Feed_Trough3" unique_id=1842468557]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="map/Feed_Trough3/StaticBody3D" unique_id=473185529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017700195, 0.33764648, -0.0012817383)
+shape = SubResource("BoxShape3D_la05k")
 
 [node name="ground" type="GridMap" parent="map" unique_id=256717723]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -1, 0)
@@ -192,3 +213,53 @@ collision_layer = 0
 [node name="llama2" parent="llama_manager" unique_id=347264946 instance=ExtResource("11_f4xxn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
 collision_layer = 0
+
+[node name="llama3" parent="llama_manager" unique_id=605917570 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama4" parent="llama_manager" unique_id=815691723 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama5" parent="llama_manager" unique_id=703370877 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama6" parent="llama_manager" unique_id=1110097053 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama7" parent="llama_manager" unique_id=1457934230 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama8" parent="llama_manager" unique_id=1728300523 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama9" parent="llama_manager" unique_id=1610504294 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama10" parent="llama_manager" unique_id=659664497 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama11" parent="llama_manager" unique_id=1227025139 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama12" parent="llama_manager" unique_id=1755551895 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama13" parent="llama_manager" unique_id=42532243 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="llama14" parent="llama_manager" unique_id=688633705 instance=ExtResource("11_f4xxn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.481738, 0, -7.1175747)
+collision_layer = 0
+
+[node name="objects" type="Node3D" parent="." unique_id=49633534]

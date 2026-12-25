@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://bftn14p7asmdj" path="res://src/scripts/components/interactable.gd" id="2_uifqo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2yfux"]
-radius = 0.51
-height = 1.3001022
+radius = 0.32128906
+height = 1.4161644
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m2kw0"]
 resource_name = "Brown"
@@ -662,13 +662,17 @@ _data = {
 &"jump": SubResource("Animation_lbtxn")
 }
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t4a08"]
+radius = 0.34521484
+height = 1.5206909
+
 [node name="llama" type="CharacterBody3D" unique_id=605917570]
-collision_layer = 128
-collision_mask = 128
+collision_layer = 129
+collision_mask = 129
 script = ExtResource("1_qa2aw")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=434855059]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.97926533, -0.22655869)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.1437144, -0.04614091)
 shape = SubResource("CapsuleShape3D_2yfux")
 
 [node name="Armature" type="Node3D" parent="." unique_id=349061670]
@@ -934,11 +938,23 @@ autoplay = &"idle"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.78145766)
 
 [node name="InteractableComponent" type="Area3D" parent="." unique_id=1426561158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22533596, -0.18777487)
+collision_layer = 129
+collision_mask = 129
 script = ExtResource("2_uifqo")
 metadata/_custom_type_script = "uid://bftn14p7asmdj"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableComponent" unique_id=989839891]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.97926533, 0.106788635)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.92046654, 0.13732615)
 shape = SubResource("CapsuleShape3D_2yfux")
+
+[node name="detection_area" type="Area3D" parent="." unique_id=472577005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012442112, 0)
+collision_layer = 129
+collision_mask = 129
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="detection_area" unique_id=1647844437]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.1637794, -0.08242726)
+shape = SubResource("CapsuleShape3D_t4a08")
 
 [connection signal="interacted" from="InteractableComponent" to="." method="_on_interactable_component_interacted"]
