@@ -18,16 +18,15 @@ process_mode = 1
 script = ExtResource("1_wpnud")
 
 [node name="tooltip" type="Label" parent="." unique_id=37055158]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = 38.0
-offset_right = 47.0
-offset_bottom = 72.0
+offset_left = -61.0
+offset_top = 239.0
+offset_right = 65.0
+offset_bottom = 277.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "interact"
@@ -112,10 +111,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.25
-offset_bottom = 4.25
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -125,7 +124,9 @@ process_mode = 2
 visible = false
 
 [node name="fps" type="Label" parent="." unique_id=138740976]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 44.0
+offset_bottom = 29.0
 
 [connection signal="gui_input" from="dialogue_container/dialogue_panel" to="." method="dialogue_panel_clicked"]

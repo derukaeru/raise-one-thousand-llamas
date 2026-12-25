@@ -13,7 +13,7 @@ var default_scale: float = 38.0
 
 var age: float = 0
 var growth_duration: float = 120.0
-var hunger: int = 10
+var hunger: int = 0
 
 var target_position: Vector3
 var is_moving: bool = false
@@ -24,7 +24,7 @@ func _ready() -> void:
 	pick_random_position()
 	
 	animation.play("idle")
-	animation.speed_scale = move_speed / 1.5
+	animation.speed_scale = move_speed / 1.5 * max((100 - hunger) / 100.0, 0.5)
 
 func _physics_process(delta: float) -> void:
 	if is_moving:
@@ -73,11 +73,11 @@ func move_towards(delta: float) -> void:
 	if get_slide_collision_count() > 0:
 		pick_random_position()
 	
-	velocity = direction * move_speed
+	velocity = direction * move_speed * max((100 - hunger) / 100.0, 0.5)
 	move_and_slide()
 
 func poop() -> void:
 	pass
 
 func _on_interactable_component_interacted() -> void:
-	pass # Replace with function body.
+	pass
